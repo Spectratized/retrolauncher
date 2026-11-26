@@ -1,0 +1,15 @@
+[
+  {
+    "id": "user-n64-folder",
+    "name": "N64 ROMS",
+    "path": "C:\\Users\\Behem\\OneDrive\\Documents\\N64 ROMS",
+    "type": "roms",
+    "extensions": [
+      ".z64",
+      ".n64",
+      ".v64"
+    ],
+    "emulator_id": "project64",
+    "recursive": true
+  }
+]

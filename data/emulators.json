@@ -1,0 +1,64 @@
+[
+  {
+    "id": "project64",
+    "name": "Project64 (Nintendo 64)",
+    "path": "C:\\Emulators\\Project64\\Project64.exe",
+    "arg_template": "\"{rom}\"",
+    "platform": "Nintendo 64",
+    "extensions": [
+      ".z64",
+      ".n64",
+      ".v64"
+    ]
+  },
+  {
+    "id": "duckstation",
+    "name": "DuckStation (Sony PlayStation 1)",
+    "path": "C:\\Emulators\\DuckStation\\duckstation-qt-x64-ReleaseLTCG.exe",
+    "arg_template": "-batch -fullscreen \"{rom}\"",
+    "platform": "Sony PlayStation 1",
+    "extensions": [
+      ".chd",
+      ".cue",
+      ".bin",
+      ".iso"
+    ]
+  },
+  {
+    "id": "pcsx2",
+    "name": "PCSX2 (Sony PlayStation 2)",
+    "path": "C:\\Emulators\\PCSX2\\pcsx2-qtx64-avx2.exe",
+    "arg_template": "-fullscreen -batch \"{rom}\"",
+    "platform": "Sony PlayStation 2",
+    "extensions": [
+      ".chd",
+      ".iso",
+      ".cso"
+    ]
+  },
+  {
+    "id": "dolphin",
+    "name": "Dolphin (GameCube / Wii)",
+    "path": "C:\\Emulators\\Dolphin-x64\\Dolphin.exe",
+    "arg_template": "-b -e \"{rom}\"",
+    "platform": "GameCube / Wii",
+    "extensions": [
+      ".iso",
+      ".gcm",
+      ".rvz",
+      ".wbfs"
+    ]
+  },
+  {
+    "id": "retroarch-n64",
+    "name": "RetroArch (Mupen64Plus-Next)",
+    "path": "C:\\RetroArch-Win64\\retroarch.exe",
+    "arg_template": "-L \"cores\\mupen64plus_next_libretro.dll\" \"{rom}\"",
+    "platform": "Nintendo 64",
+    "extensions": [
+      ".z64",
+      ".n64",
+      ".v64"
+    ]
+  }
+]

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Launcher v0.4</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="view-carousel theme-nintendo">
+  <!-- Dynamic Hero Backdrop Layer -->
+  <div class="hero-backdrop">
+    <div id="heroBgLayer" class="hero-bg-layer"></div>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="app-viewport">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-section">
+        <div id="brandIcon" class="brand-console-icon">
+          <!-- Dynamically updated icon based on theme -->
+          <svg class="console-logo-svg" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h4V7h2v4h4v2h-4v4h-2v-4H7v-2z"/>
+          </svg>
+        </div>
+        <span id="brandTitle" class="brand-title">Retro Launcher</span>
+        <span style="font-size: 11px; font-weight: 800; color: var(--theme-highlight); background: rgba(255,255,255,0.08); padding: 2px 7px; border-radius: 6px; letter-spacing: 0.5px;">v0.4</span>
+      </div>
+
+      <!-- Live Search Box -->
+      <div class="search-box-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search retro games... (Press /)" autocomplete="off">
+        <button id="clearSearchBtn" class="clear-search-btn" style="display:none;">✕</button>
+      </div>
+
+      <nav class="categories-bar" id="categoriesBar">
+        <div class="filter-tab active" data-filter="all">ALL GAMES (<span id="totalTabCount">87</span>)</div>
+        <div class="filter-tab" data-filter="favorite">★ FAVORITES</div>
+        <div class="filter-tab" data-filter="recent">RECENT</div>
+      </nav>
+
+      <div class="system-status">
+        <!-- Theme Switcher Selector -->
+        <div class="theme-switcher">
+          <button id="themeNintendoBtn" class="theme-btn active" title="Nintendo Theme (Red & Gold)">🔴 Nintendo</button>
+          <button id="themePlaystationBtn" class="theme-btn" title="PlayStation Theme (Sony Blue)">🔵 Sony PS</button>
+          <button id="themeXboxBtn" class="theme-btn" title="Xbox Theme (Microsoft Green)">🟢 Xbox</button>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <button id="viewToggleBtn" class="header-btn" title="Toggle between Carousel and Grid View (Press G)">
+          <span id="viewToggleIcon">▦</span> <span id="viewToggleText">Grid View</span>
+        </button>
+
+        <div id="controllerPill" class="controller-pill">
+          <span class="controller-dot"></span>
+          <span id="controllerName">Gamepad Ready</span>
+        </div>
+        <div id="clockDisplay" class="clock-display">12:00 PM</div>
+        <button id="settingsBtn" class="header-btn" title="Emulators & Folders">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Alphabet Quick-Jump Bar -->
+    <div class="alphabet-bar" id="alphabetBar">
+      <span class="alpha-btn active" data-letter="ALL">ALL</span>
+      <span class="alpha-btn" data-letter="#">#</span>
+      <span class="alpha-btn" data-letter="A">A</span>
+      <span class="alpha-btn" data-letter="B">B</span>
+      <span class="alpha-btn" data-letter="C">C</span>
+      <span class="alpha-btn" data-letter="D">D</span>
+      <span class="alpha-btn" data-letter="E">E</span>
+      <span class="alpha-btn" data-letter="F">F</span>
+      <span class="alpha-btn" data-letter="G">G</span>
+      <span class="alpha-btn" data-letter="H">H</span>
+      <span class="alpha-btn" data-letter="I">I</span>
+      <span class="alpha-btn" data-letter="J">J</span>
+      <span class="alpha-btn" data-letter="K">K</span>
+      <span class="alpha-btn" data-letter="L">L</span>
+      <span class="alpha-btn" data-letter="M">M</span>
+      <span class="alpha-btn" data-letter="N">N</span>
+      <span class="alpha-btn" data-letter="O">O</span>
+      <span class="alpha-btn" data-letter="P">P</span>
+      <span class="alpha-btn" data-letter="Q">Q</span>
+      <span class="alpha-btn" data-letter="R">R</span>
+      <span class="alpha-btn" data-letter="S">S</span>
+      <span class="alpha-btn" data-letter="T">T</span>
+      <span class="alpha-btn" data-letter="U">U</span>
+      <span class="alpha-btn" data-letter="V">V</span>
+      <span class="alpha-btn" data-letter="W">W</span>
+      <span class="alpha-btn" data-letter="X">X</span>
+      <span class="alpha-btn" data-letter="Y">Y</span>
+      <span class="alpha-btn" data-letter="Z">Z</span>
+    </div>
+
+    <!-- Center Stage: Cleaned Focused Game Details (No text blurb filler) -->
+    <main class="center-stage" id="centerStage">
+      <div id="gamePlatformBadge" class="game-platform-badge">NINTENDO 64</div>
+      <h1 id="gameTitleHero" class="game-title-hero">Donkey Kong 64</h1>
+      <div class="game-meta-row">
+        <div class="meta-item"><span>🎮</span> <span class="meta-tag">Project64 Ready</span></div>
+        <div class="meta-item"><span>📅</span> <span id="gameYear" class="meta-tag">Classic N64</span></div>
+        <div class="meta-item"><span>🕹️</span> <span class="meta-tag">Full Controller Support</span></div>
+        <div class="meta-item"><span>⏱️</span> <span id="gamePlays" class="meta-tag">Played 0 times</span></div>
+      </div>
+
+      <div class="action-buttons-row">
+        <button id="playBtn" class="play-button focused">
+          <span class="btn-key-prompt">A</span>
+          <span>PLAY GAME</span>
+        </button>
+        <button id="favoriteBtn" class="secondary-action-btn" title="Toggle Favorite (Press X / Space)">
+          <span class="btn-key-prompt">X</span>
+          <span id="favoriteText">Favorite</span>
+        </button>
+        <button id="editGameBtn" class="secondary-action-btn" title="Edit Game Path (Press Y)">
+          <span class="btn-key-prompt">Y</span>
+          <span>Edit</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Shelf / Carousel or Grid -->
+    <footer class="bottom-shelf" id="bottomShelf">
+      <div class="shelf-header">
+        <div class="shelf-title">Retro Library <span id="shelfCount" class="shelf-count">(87)</span></div>
+        <div id="navHint" style="font-size: 13px; color: var(--text-dim);">Navigate with D-Pad or Thumbstick • Press [A] or [Enter] to Play</div>
+      </div>
+
+      <!-- Carousel View Mode Container -->
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Widescreen game cards inserted dynamically -->
+        </div>
+      </div>
+
+      <!-- Grid View Mode Container -->
+      <div class="grid-viewport" id="gridViewport" style="display:none;">
+        <div class="game-grid" id="gameGrid">
+          <!-- Multi-row landscape cards inserted dynamically -->
+        </div>
+      </div>
+    </footer>
+
+    <!-- Controller Guide Prompt Bar -->
+    <div class="bottom-guide-bar">
+      <div class="guide-items">
+        <div class="guide-pill"><span class="gamepad-key btn-a">A</span> Launch</div>
+        <div class="guide-pill"><span class="gamepad-key btn-x">X</span> Favorite</div>
+        <div class="guide-pill"><span class="gamepad-key btn-y">Y</span> Edit</div>
+        <div class="guide-pill"><span class="gamepad-key btn-shoulder">LB / RB</span> Switch Tabs</div>
+        <div class="guide-pill"><span class="gamepad-key btn-b">B</span> Close Dialog</div>
+      </div>
+      <div style="display:flex; gap: 14px; font-size:12px;">
+        <div>Hotkeys: <b>[Arrows]</b> Scroll • <b>[Enter]</b> Play • <b>[G]</b> Grid / Carousel • <b>[T]</b> Cycle Theme • <b>[/]</b> Search • <b>[F11]</b> Fullscreen</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Game Modal -->
+  <div id="gameModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Retro Game Properties</h2>
+        <button id="modalCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <form id="gameForm">
+        <input type="hidden" id="formGameId">
+        <div class="form-group">
+          <label class="form-label">Game Title</label>
+          <input type="text" id="formTitle" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Platform / Console</label>
+          <input type="text" id="formPlatform" class="form-input" placeholder="Nintendo 64, PlayStation, etc.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ROM File Path</label>
+          <input type="text" id="formPath" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Emulator Profile</label>
+          <select id="formEmulator" class="form-select">
+            <option value="project64">Project64 (Nintendo 64)</option>
+            <option value="retroarch-n64">RetroArch (Mupen64Plus-Next)</option>
+            <option value="dolphin">Dolphin (GameCube / Wii)</option>
+            <option value="ryujinx">Ryujinx (Nintendo Switch)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Custom Launch Arguments (Optional)</label>
+          <input type="text" id="formArgs" class="form-input" placeholder="e.g. -f">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="deleteGameBtn" class="secondary-action-btn" style="color: #ef4444; border-color: rgba(239,68,68,0.4);">Delete</button>
+          <button type="submit" class="play-button" style="padding: 10px 24px; font-size: 15px;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Emulators Modal -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-box" style="width: 780px; max-width: 95vw;">
+      <div class="modal-header">
+        <h2 class="modal-title">Emulator Management & ROM Folders</h2>
+        <button id="settingsCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <div>
+        <h3 style="font-size: 16px; margin-bottom: 6px; color: var(--theme-accent);">Configured Emulators</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+          Click on any executable path or argument below to edit directly, or click <b>📁 Browse</b> to select an emulator from your PC.
+        </p>
+        <div id="emulatorList" style="display:flex; flex-direction:column; gap: 12px; margin-bottom: 24px;"></div>
+
+        <h3 style="font-size: 16px; margin-bottom: 6px; color: var(--theme-accent);">Monitored ROM Folders</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+          Click and edit your ROM directories directly, or click <b>📁 Browse</b> to pick a folder visually.
+        </p>
+        <div id="folderList" style="display:flex; flex-direction:column; gap: 10px; margin-bottom: 16px;"></div>
+
+        <div style="background: rgba(255,255,255,0.04); border: 1px dashed var(--border-subtle); padding: 16px; border-radius: 10px;">
+          <div style="font-weight:700; font-size:13px; margin-bottom: 8px;">➕ Add Another ROM Folder</div>
+          <div style="display:flex; gap: 8px;">
+            <input type="text" id="newFolderPath" class="form-input" placeholder="C:\Emulators\ROMs or D:\Games" style="flex:1;">
+            <button id="browseNewFolderBtn" class="secondary-action-btn" type="button" title="Browse for folder">📁 Browse</button>
+            <button id="addNewFolderBtn" class="play-button" type="button" style="padding: 8px 18px; font-size: 13px;">Add Folder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/static/sounds.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
